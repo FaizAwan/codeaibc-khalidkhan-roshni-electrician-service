@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roshni Electrician Service — Sample</title><style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{overflow-x:hidden;line-height:1.55}img,svg{max-width:100%}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.rv{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+.mq{overflow:hidden;white-space:nowrap}.mq div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+.waFloat{position:fixed;right:16px;bottom:16px;z-index:50;background:#25d366;color:#fff;font-weight:800;padding:14px 18px;border-radius:999px;animation:pulse 1.8s infinite}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:2px solid #0002;background:#fff;color:#111}
+label{font-weight:700;font-size:.9rem;display:block;margin:10px 0 5px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+body{font-family:system-ui,Arial;background:#171006;color:#fef3c7}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 6%;position:sticky;top:0;background:#171006ee;z-index:9;border-bottom:1px solid #f59e0b44}
+.logo{font-size:1.5rem;font-weight:900}.logo span{color:#fbbf24}.tag{background:#f59e0b;color:#111;padding:4px 12px;border-radius:999px;font-weight:900;font-size:.75rem}
+.hero{text-align:center;padding:56px 6% 30px;background:radial-gradient(560px 320px at 50% 18%,#f59e0b44,transparent)}
+.bulb{font-size:7rem;display:inline-block;animation:floaty 4s ease-in-out infinite;filter:drop-shadow(0 0 44px #fbbf24)}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05}h1 span{color:#fbbf24;text-shadow:0 0 30px #f59e0b88}
+.mq{background:#f59e0b;color:#171006;font-weight:900;padding:10px 0}
+section{padding:48px 6%}h2{font-size:2.1rem;margin-bottom:18px}
+.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start;max-width:1080px;margin:auto}
+.panel{background:#241a08;border:1px solid #f59e0b44;border-radius:26px;padding:26px}
+.app{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px dashed #f59e0b44}
+.app input{width:24px;height:24px;accent-color:#f59e0b}
+.meter{height:22px;background:#000;border-radius:99px;overflow:hidden;margin:16px 0}.meter div{height:100%;width:0;background:linear-gradient(90deg,#fbbf24,#f97316,#dc2626);transition:.5s}
+.big{font-size:2.3rem;font-weight:900;color:#fbbf24}
+.rows{max-width:1080px;margin:auto;background:#241a08;border:1px solid #f59e0b44;border-radius:26px;overflow:hidden}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 24px;border-bottom:1px solid #f59e0b2a;transition:.25s;cursor:pointer}.row:hover{background:#f59e0b18}.row.act{background:#f59e0b26}
+.row .p{font-weight:900;color:#fbbf24;white-space:nowrap}
+form{background:#fffbeb;color:#451a03;border-radius:26px;padding:28px;max-width:760px;margin:auto}
+.slip{background:#fef3c7;border:2px dashed #d97706;border-radius:14px;padding:16px;white-space:pre-line;margin:14px 0}
+.btn{width:100%;background:linear-gradient(90deg,#d97706,#f59e0b);color:#fff;border:0;padding:16px;border-radius:999px;font-weight:900}
+footer{text-align:center;padding:28px;color:#fcd34d}
+@media(max-width:820px){.cols{grid-template-columns:1fr}.bulb{font-size:5rem}}
+</style></head><body><nav><div class="logo">Roshni <span>Electrician Service</span> 💡</div><span class="tag">SAMPLE</span></nav>
+<header class="hero"><span class="bulb">💡</span><h1>Andhera khatam,<br><span>roshni hazir.</span></h1>
+<p style="color:#fde68a;margin-top:14px">Sample qeematein. Pehle ghar ka load hisab karein, phir service chunein — Cash / JazzCash / Easypaisa.</p></header>
+<div class="mq"><div>⚡ WIRING ✦ 💡 LIGHT FITTING ✦ 🔌 UPS / INVERTER ✦ SAMPLE PRICES ✦ ⚡ WIRING ✦ 💡 LIGHT FITTING ✦ 🔌 UPS / INVERTER ✦ SAMPLE PRICES&nbsp;</div></div>
+<section><div class="cols"><div class="panel rv"><h2>⚡ Load Calculator</h2><p style="color:#fde68a">Jo cheezein ghar mein chalti hain, tick karein:</p><div id="apps"></div></div>
+<div class="panel rv"><h2>Natija</h2><p>Total load</p><p class="big" id="watts">0 W</p><div class="meter"><div id="bar"></div></div><p id="advice" style="color:#fde68a">Cheezein tick karein — UPS / generator ka andaza yahan ayega.</p></div></div></section>
+<section style="padding-top:0"><h2 class="rv" style="text-align:center">Service + Sample Qeematein</h2><div class="rows rv" id="rows"></div></section>
+<section style="padding-top:0"><h2 class="rv" style="text-align:center">Booking</h2><form id="form" class="rv"><label>Naam</label><input id="name" required><label>Mobile</label><input id="mob" required placeholder="03xx xxxxxxx"><label>Address</label><textarea id="addr" rows="2"></textarea><label>Service</label><input id="item" readonly><label>Payment</label><select id="pay"><option>Cash</option><option>JazzCash</option><option>Easypaisa</option></select><div class="slip" id="slip"></div><button class="btn">WhatsApp par Booking Bhejein</button></form></section>
+<footer>Roshni Electrician Service — Sample website.</footer><a class="waFloat" href="https://wa.me/923058545286" target="_blank" rel="noopener">WhatsApp</a>
+<script>
+// ===== CLIENT SETTINGS / CONFIG — sirf yahan se badlein =====
+const CONFIG={business:"Roshni Electrician Service",whatsapp:"923058545286",sample:true};
+const fmt=n=>"Rs "+Number(n).toLocaleString("en-PK");
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add("on")),{threshold:.12});$$(".rv").forEach(el=>io.observe(el));
+$$("[data-tilt]").forEach(el=>{el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(800px) rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-4px)`});el.addEventListener("pointerleave",()=>el.style.transform="")});
+function sendWA(lines){window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(lines.join("\n")),"_blank")}
+
+const APPS=[["LED Bulb (fi)",12,"💡"],["Ceiling Fan (fi)",75,"🌀"],["Fridge",180,"🧊"],["AC 1.5 Ton",1800,"❄️"],["Washing Machine",500,"👕"],["TV LED",90,"📺"],["Water Motor",750,"💧"],["Iron / Istri",1000,"🔥"]];
+$("#apps").innerHTML=APPS.map((a,i)=>`<label class="app" style="margin:0"><span>${a[2]} ${a[0]} <small style="color:#fcd34d">${a[1]}W</small></span><input type="checkbox" data-w="${a[1]}"></label>`).join("");
+function load(){let w=$$("#apps input:checked").reduce((a,c)=>a+ +c.dataset.w,0);$("#watts").textContent=w.toLocaleString()+" W";$("#bar").style.width=Math.min(100,w/40)+"%";$("#advice").textContent=w==0?"Cheezein tick karein — UPS / generator ka andaza yahan ayega.":w<=600?"Chhota UPS (1000VA) kaafi rahega — sample andaza.":w<=1500?"2000VA UPS / chhota generator munasib — sample andaza.":"Bara generator ya solar ki taraf dekhein — mistri se final mashwara lein.";return w}
+$("#apps").addEventListener("change",()=>{load();draw()});
+const SVC=[["Fan / Light Fitting",800,"🌀"],["Switch Board Repair",600,"🔌"],["Ghar ki Wiring (fi point)",1500,"⚡"],["UPS / Inverter Lagana",5000,"🔋"],["DB Box + Breaker Set",4500,"🧰"],["Short Circuit Check",1500,"🔍"]];
+let sel=SVC[0];
+$("#rows").innerHTML=SVC.map((s,i)=>`<div class="row ${i==0?'act':''}" data-i="${i}"><span>${s[2]} <b>${s[0]}</b></span><span class="p">${fmt(s[1])} <small>sample</small></span></div>`).join("");
+$("#rows").onclick=e=>{let el=e.target.closest(".row");if(!el)return;sel=SVC[+el.dataset.i];$$(".row").forEach(x=>x.classList.remove("act"));el.classList.add("act");draw()};
+function draw(){$("#item").value=sel[0]+" — "+fmt(sel[1]);$("#slip").textContent=`🧾 SAMPLE SLIP\n${CONFIG.business}\nService: ${sel[0]}\nGhar ka load: ${load().toLocaleString()} W\nTotal: ${fmt(sel[1])}\nPayment: ${$("#pay").value}`}
+$("#pay").addEventListener("input",draw);load();draw();
+$("#form").onsubmit=e=>{e.preventDefault();sendWA([CONFIG.business+" — Booking (Sample)","Naam: "+$("#name").value,"Mobile: "+$("#mob").value,"Address: "+($("#addr").value||"-"),"Service: "+sel[0],"Ghar ka load: "+load().toLocaleString()+" W","Total: "+fmt(sel[1]),"Payment: "+$("#pay").value])};
+
+</script></body></html>
